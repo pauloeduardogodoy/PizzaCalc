@@ -17,6 +17,23 @@
 
 ## 🇧🇷 Português
 
+### v1.33.14 — Textos por modo: maturação e appretto · 2026-11-27
+
+- **v1.33.14** — Revisão dos textos do "mão na massa" e do cronograma para os modos de fermentação. <b>Maturação (geladeira):</b> o item "entre 12h e 48h" (errado para o modo 24h, que matura ~9,5h) agora mostra o <b>tempo calculado para o modo</b>. <b>Appretto no modo 8h:</b> as faixas de temperatura (~4h / 2,5–3h), calibradas para o ciclo longo, foram trocadas por <b>"o appretto previsto neste modo é de Xh; ambiente quente encurta e frio alonga"</b>, no cronograma e no "mão na massa". Os demais modos não mudam.
+
+### v1.33.13 — Poolish no "mão na massa" por modo · 2026-11-27
+
+- **v1.33.13** — No passo <b>Poolish</b> do modo <b>"mão na massa"</b>, o texto deixou de fixar <b>~20h</b> e <b>"2h fora da geladeira + o restante na geladeira"</b>. Agora a antecedência mostra o tempo <b>do modo escolhido</b> (8h, 24h, 48h ou 53h) e, no modo 8h, diz que o poolish fica <b>todo em temperatura ambiente</b>, sem geladeira.
+
+### v1.33.12 — Maturação ambiente no "mão na massa" · 2026-11-27
+
+- **v1.33.12** — No passo de maturação do modo <b>"mão na massa"</b> com a maturação em <b>temperatura
+  ambiente</b> (modo 8h): a caixa de horários deixou de dizer <b>"À geladeira"</b> e passou a dizer
+  <b>"Início da maturação"</b>; o item de tempo trocou o texto genérico por <b>"siga o cronograma, mas
+  confira a massa: o ponto vale mais que o relógio"</b>; e foi adicionado um <b>aviso</b> de que ambiente
+  quente acelera a fermentação (este modo usa mais fermento). Os textos são genéricos até os números
+  do modo 8h serem validados em fornada real. Os demais modos não mudam.
+
 ### v1.33.11 — Captura processa quando o app volta estável · 2026-11-05
 
 - **v1.33.11** — Causa raiz do erro ao tocar <b>OK</b> rápido na câmera: o app processava a foto
@@ -507,6 +524,23 @@
 ---
 
 ## 🇺🇸 English
+
+### v1.33.14 — Per-mode texts: maturation and appretto · 2026-11-27
+
+- **v1.33.14** — Review of the "hands-on" and schedule texts for the fermentation modes. <b>Maturation (fridge):</b> the "between 12h and 48h" item (wrong for 24h mode, which matures ~9.5h) now shows the <b>time computed for the mode</b>. <b>Appretto in 8h mode:</b> the temperature ranges (~4h / 2.5-3h), calibrated for the long cycle, were replaced by <b>"the planned appretto in this mode is Xh; a warm room shortens it and a cool one lengthens it"</b>, in the schedule and in "hands-on". Other modes are unchanged.
+
+### v1.33.13 — Poolish in "hands-on" mode per mode · 2026-11-27
+
+- **v1.33.13** — In the <b>Poolish</b> step of <b>"hands-on"</b> mode, the text no longer fixes <b>~20h</b> and <b>"2h at room temperature + the rest in the fridge"</b>. The lead time now shows the <b>chosen mode's</b> time (8h, 24h, 48h or 53h) and, in 8h mode, says the poolish stays <b>entirely at room temperature</b>, no fridge.
+
+### v1.33.12 — Room-temperature maturation in "hands-on" mode · 2026-11-27
+
+- **v1.33.12** — In the maturation step of <b>"hands-on"</b> mode with <b>room-temperature</b>
+  maturation (8h mode): the schedule box no longer says <b>"To the fridge"</b> and now says
+  <b>"Maturation start"</b>; the timing item replaces the generic text with <b>"follow the schedule
+  time, but check the dough: its readiness matters more than the clock"</b>; and a <b>warning</b> was
+  added that a warm room speeds up fermentation (this mode uses more yeast). The texts are generic
+  until the 8h-mode numbers are validated in a real bake. Other modes are unchanged.
 
 ### v1.33.11 — Capture processes when the app comes back stable · 2026-11-05
 
