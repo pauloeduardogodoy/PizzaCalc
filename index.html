@@ -1871,6 +1871,7 @@
   .mnm-qtd-linha b { color: var(--orange); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .mnm-lista { margin: 0; padding-left: 22px; }
   .mnm-lista li { font-size: 0.98rem; line-height: 1.45; margin-bottom: 6px; color: var(--text); }
+  .mnm-warn { margin-top: 12px; font-size: 0.92rem; font-weight: 600; color: var(--danger-strong); }
   /* slot onde os blocos reusados (mistura/forno) são inseridos */
   .mnm-slot { margin: 4px 0 0; }
 
@@ -3352,7 +3353,7 @@
   </div><!-- /ABA Config -->
 
   <footer id="footer" data-i18n="footer">
-    Baseado no cronograma validado • Maturação ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.11</span>
+    Baseado no cronograma validado • Maturação ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.14</span>
   </footer>
 </div>
 
@@ -3646,7 +3647,7 @@
       ajDicasTit: 'Dicas de uso',
       ajDicas: '<ul><li><b>Mão na massa</b> (botão no topo): passo a passo em tela cheia para usar na bancada. <b>Retoma de onde você parou</b> e marca os passos concluídos (↺ Recomeçar zera).</li><li><b>Manter tela ligada</b>: impede a tela do celular de apagar durante o preparo.</li><li><b>Tema, cor, estilo visual, idioma e unidades</b>: ajuste na aba <b>Config</b>.</li><li><b>Imprimir</b>: receita, cronograma, lista de compras e tabela têm botões próprios.</li><li><b>Instalar</b>: no celular, "Adicionar à tela inicial" para usar como app, offline.</li></ul><span class="aj-dica">Botões <b>Expandir/Recolher cards</b> agem na aba atual; o <b>chevron duplo</b> ao lado age em todas as abas.</span>',
       ajSobreTit: 'Sobre',
-      ajSobre: '<p><b>PizzaCalc</b> 🍕</p><p>Seu companheiro de bancada para calcular e conduzir a produção de pizza napolitana com poolish — da farinha 🌾 ao forno 🔥.</p><p>Feito para o pizzaiolo caseiro, do iniciante ao veterano 👨‍🍳: acompanhe seus testes 🧪, calibre cada fornada e deixe suas pizzas cada vez mais bonitas e saborosas. 🤌😋</p><p><a href="#" onclick="reverOnboarding();return false" style="color:var(--orange);font-weight:600;text-decoration:none">↻ Rever boas-vindas</a></p><hr class="sobre-sep"><p>Desenvolvido por <b>Paulo Godoy</b></p><p>Ano: <b>© 2026</b> · Versão: <b id="verTap">1.33.11</b></p><hr class="sobre-sep"><p>App web/PWA, sem fins comerciais. Todos os dados ficam salvos localmente, apenas no seu aparelho.</p><p style="color:var(--gray);font-size:0.86rem"><b>Ooni® Halo Core™</b> e <b>Fornetto® Slim™</b> são marcas de seus respectivos donos, citadas apenas como referência de equipamento.</p>',
+      ajSobre: '<p><b>PizzaCalc</b> 🍕</p><p>Seu companheiro de bancada para calcular e conduzir a produção de pizza napolitana com poolish — da farinha 🌾 ao forno 🔥.</p><p>Feito para o pizzaiolo caseiro, do iniciante ao veterano 👨‍🍳: acompanhe seus testes 🧪, calibre cada fornada e deixe suas pizzas cada vez mais bonitas e saborosas. 🤌😋</p><p><a href="#" onclick="reverOnboarding();return false" style="color:var(--orange);font-weight:600;text-decoration:none">↻ Rever boas-vindas</a></p><hr class="sobre-sep"><p>Desenvolvido por <b>Paulo Godoy</b></p><p>Ano: <b>© 2026</b> · Versão: <b id="verTap">1.33.14</b></p><hr class="sobre-sep"><p>App web/PWA, sem fins comerciais. Todos os dados ficam salvos localmente, apenas no seu aparelho.</p><p style="color:var(--gray);font-size:0.86rem"><b>Ooni® Halo Core™</b> e <b>Fornetto® Slim™</b> são marcas de seus respectivos donos, citadas apenas como referência de equipamento.</p>',
       // Backup completo
       backupTitulo: 'Backup completo',
       backupIntro: 'Salve <b>tudo</b> num arquivo: perfis, farinhas, preços, diário (com fotos), configuração e idioma. Use para <b>trocar de aparelho</b> ou fazer backup antes de limpar o navegador. Importar <b>substitui</b> os dados atuais.',
@@ -3674,7 +3675,8 @@
       mnmCronoAssar: 'Assar',
       // Passo 1 — Poolish
       mnmP1Tit: 'Poolish',
-      mnmP1Lead: 'Prepare o pré-fermento com <b>antecedência</b> (padrão ~20h antes de assar). Misture só os ingredientes do poolish e deixe fermentar.',
+      mnmP1Lead: () => `Prepare o pré-fermento com <b>antecedência</b> (neste modo, ~${FERM_MODOS[fermModoAtual()].poolishH}h antes da massa final). Misture só os ingredientes do poolish e deixe fermentar.`,
+      mnmP1I1Ambiente: 'Todo o tempo em temperatura ambiente (modo mesmo dia) — não vai à geladeira.',
       mnmP1I1: () => `2h fora da geladeira + o restante na geladeira a ${fmtTemp(4)}.`,
       mnmP1I2: 'Bowl da Halo Core com a tampa fechada e o furo de ventilação aberto.',
       mnmP1I3: 'Quando dobrar de volume e ficar borbulhante, está pronto.',
@@ -3688,19 +3690,22 @@
       mnmP3Lead: 'Leve a massa à geladeira para a maturação em bloco — o principal descanso, que desenvolve sabor e estrutura.',
       mnmP3I1: 'Bowl fechado com filme em contato + tampa.',
       mnmP3I2: 'Vai para a geladeira ~30 min após a massa final.',
-      mnmP3I3: 'Deixe maturar entre 12h e 48h (o cronograma calcula o tempo exato).',
+      mnmP3I3: (h) => h ? `Deixe maturar por cerca de ${h} (tempo calculado pelo cronograma para este modo).` : 'O cronograma calcula o tempo exato de maturação.',
       // Passo 3 — variante modo mesmo-dia (8h): maturação em temperatura ambiente
       mnmP3TitAmbiente: 'Maturação em temperatura ambiente',
       mnmP3LeadAmbiente: 'Deixe a massa maturar em bloco <b>em temperatura ambiente</b> (modo mesmo dia) — o descanso que desenvolve sabor e estrutura.',
       mnmP3I1Ambiente: 'Bowl fechado com filme em contato + tampa.',
       mnmP3I2Ambiente: 'Fica em temperatura ambiente (não vai à geladeira).',
-      mnmP3I3Ambiente: 'O cronograma calcula o tempo exato de maturação.',
+      mnmP3I3Ambiente: 'Siga o tempo do cronograma, mas confira a massa: o ponto vale mais que o relógio.',
+      mnmP3WarnAmbiente: 'Ambiente quente acelera a fermentação (este modo usa mais fermento). Confira a massa antes do fim do tempo e não deixe passar do ponto.',
+      mnmCronoInicioMat: 'Início da maturação',
       // Passo 4 — Bolear + appretto
       mnmP4Tit: 'Bolear + Appretto',
       mnmP4Lead: 'Divida a massa em panetti e deixe a segunda fermentação (appretto) fora da geladeira até a hora de assar.',
       mnmP4I1: () => `Temperatura ambiente < ${usaImp() ? Math.round(cToF(22)) + '°F' : '22°C'}: até ~4h.`,
       mnmP4I2: () => `Temperatura ambiente > ${usaImp() ? Math.round(cToF(25)) + '°F' : '25°C'}: 2,5h a 3h.`,
       mnmP4I3: 'Quando os panetti dobrarem de volume, estão prontos.',
+      mnmP4I1Ambiente: (h) => `Neste modo o appretto previsto é de ${h || 'poucas horas'}; ambiente mais quente encurta e mais frio alonga o tempo.`,
       // Passo 5 — Assar
       mnmP5Tit: 'Assar — Fornetto Slim',
       mnmP5Lead: 'Pré-aqueça o forno e asse cada pizza na janela ideal. Use os timers abaixo.',
@@ -3838,7 +3843,7 @@
       btnImprimirVel: 'Imprimir tabela',
       btnImprimirGlossario: 'Imprimir glossário',
       thVel: 'Vel.', thPotencia: 'Potência', thUso: 'Uso / equivalente industrial',
-      footer: 'Baseado no cronograma validado • Maturação ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.11</span>',
+      footer: 'Baseado no cronograma validado • Maturação ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.14</span>',
       velIntro: 'Espiral com cuba giratória (60–300 RPM). Como a masseira industrial também é espiral, a comparação é direta por RPM do gancho: <b>1ª velocidade industrial ≈ 100 RPM</b> (vel. 4) e <b>2ª velocidade ≈ 200 RPM</b> (vel. 12).',
       comoFunciona: '<b>Como funciona:</b> As quantidades escalam proporcionalmente mantendo as proporções da receita (farinha 95% Alma + 5% Integral, sal 2,5%, fermento 0,1%). A <b>hidratação</b> é ajustável e recalcula a água total. O <b>poolish</b> é ajustável de 45% a 100% <b>da água total</b>, sempre a 100% de hidratação (mesma quantidade de água e farinha); o fermento acompanha essa fração. O restante da água e da farinha entra na massa final. Uma perda de ~1% de massa no manuseio é considerada no cálculo reverso.',
       progresso: (n, t) => `<b>${n}</b> de ${t} etapas`,
@@ -4006,6 +4011,7 @@
       stBolearI1: () => `Temperatura ambiente < ${usaImp() ? Math.round(cToF(22)) + '°F' : '22°C'}: até ~4h.`,
       stBolearI2: () => `Temperatura ambiente > ${usaImp() ? Math.round(cToF(25)) + '°F' : '25°C'}: 2,5h a 3h.`,
       stBolearI3: 'Observar os panetti — quando dobrarem de volume, estão prontos.',
+      stBolearI1Ambiente: 'Neste modo o appretto previsto é de {appretto}; ambiente mais quente encurta e mais frio alonga o tempo.',
       stAssarTit: 'Assar — Fornetto Slim',
       stAssarLead: 'Forno pré-aquecido por 40 minutos.',
       stAssarI1: () => `Temperatura ${fmtTemp(390)}.`,
@@ -4120,7 +4126,7 @@
       ajDicasTit: 'Usage tips',
       ajDicas: '<ul><li><b>Hands-on</b> (top button): a full-screen step-by-step for the bench. It <b>resumes where you left off</b> and marks completed steps (↺ Restart clears it).</li><li><b>Keep screen on</b>: stops the phone screen turning off during prep.</li><li><b>Theme, color, visual style, language and units</b>: set them on the <b>Settings</b> tab.</li><li><b>Print</b>: recipe, schedule, shopping list and table have their own buttons.</li><li><b>Install</b>: on mobile, "Add to Home screen" to use it as an app, offline.</li></ul><span class="aj-dica"><b>Expand/Collapse cards</b> acts on the current tab; the <b>double chevron</b> next to it acts on all tabs.</span>',
       ajSobreTit: 'About',
-      ajSobre: '<p><b>PizzaCalc</b> 🍕</p><p>Your bench companion to calculate and run poolish-based Neapolitan pizza production — from flour 🌾 to oven 🔥.</p><p>Made for the home pizzaiolo, from beginner to veteran 👨‍🍳: track your experiments 🧪, calibrate every bake and make your pizzas ever more beautiful and tasty. 🤌😋</p><p><a href="#" onclick="reverOnboarding();return false" style="color:var(--orange);font-weight:600;text-decoration:none">↻ Review welcome</a></p><hr class="sobre-sep"><p>Developed by <b>Paulo Godoy</b></p><p>Year: <b>© 2026</b> · Version: <b id="verTap">1.33.11</b></p><hr class="sobre-sep"><p>Web/PWA app, non-commercial. All data is stored locally, only on your device.</p><p style="color:var(--gray);font-size:0.86rem"><b>Ooni® Halo Core™</b> and <b>Fornetto® Slim™</b> are trademarks of their respective owners, cited only as equipment reference.</p>',
+      ajSobre: '<p><b>PizzaCalc</b> 🍕</p><p>Your bench companion to calculate and run poolish-based Neapolitan pizza production — from flour 🌾 to oven 🔥.</p><p>Made for the home pizzaiolo, from beginner to veteran 👨‍🍳: track your experiments 🧪, calibrate every bake and make your pizzas ever more beautiful and tasty. 🤌😋</p><p><a href="#" onclick="reverOnboarding();return false" style="color:var(--orange);font-weight:600;text-decoration:none">↻ Review welcome</a></p><hr class="sobre-sep"><p>Developed by <b>Paulo Godoy</b></p><p>Year: <b>© 2026</b> · Version: <b id="verTap">1.33.14</b></p><hr class="sobre-sep"><p>Web/PWA app, non-commercial. All data is stored locally, only on your device.</p><p style="color:var(--gray);font-size:0.86rem"><b>Ooni® Halo Core™</b> and <b>Fornetto® Slim™</b> are trademarks of their respective owners, cited only as equipment reference.</p>',
       // Full backup
       backupTitulo: 'Full backup',
       backupIntro: 'Save <b>everything</b> to a file: profiles, flours, prices, log (with photos), settings and language. Use it to <b>move to another device</b> or back up before clearing the browser. Importing <b>replaces</b> the current data.',
@@ -4147,7 +4153,8 @@
       mnmCronoGeladeira: 'To the fridge', mnmCronoMaturacao: 'Bulk maturation',
       mnmCronoAssar: 'Bake',
       mnmP1Tit: 'Poolish',
-      mnmP1Lead: 'Prepare the pre-ferment <b>ahead of time</b> (default ~20h before baking). Mix only the poolish ingredients and let it ferment.',
+      mnmP1Lead: () => `Prepare the pre-ferment <b>ahead of time</b> (in this mode, ~${FERM_MODOS[fermModoAtual()].poolishH}h before the final dough). Mix only the poolish ingredients and let it ferment.`,
+      mnmP1I1Ambiente: 'The whole time at room temperature (same-day mode) — no fridge.',
       mnmP1I1: () => `2h at room temperature + the rest in the fridge at ${fmtTemp(4)}.`,
       mnmP1I2: 'Halo Core bowl with the lid closed and the vent hole open.',
       mnmP1I3: 'When it doubles in volume and turns bubbly, it is ready.',
@@ -4159,17 +4166,20 @@
       mnmP3LeadAmbiente: 'Let the dough bulk-mature <b>at room temperature</b> (same-day mode) — the rest that develops flavor and structure.',
       mnmP3I1Ambiente: 'Bowl closed with film in contact + lid.',
       mnmP3I2Ambiente: 'Stays at room temperature (no fridge).',
-      mnmP3I3Ambiente: 'The schedule computes the exact maturation time.',
+      mnmP3I3Ambiente: 'Follow the schedule time, but check the dough: its readiness matters more than the clock.',
+      mnmP3WarnAmbiente: 'A warm room speeds up fermentation (this mode uses more yeast). Check the dough before the time is up and do not let it over-proof.',
+      mnmCronoInicioMat: 'Maturation start',
       mnmP3Tit: 'Cold maturation',
       mnmP3Lead: 'Move the dough to the fridge for bulk maturation — the main rest, which develops flavor and structure.',
       mnmP3I1: 'Bowl closed with film in contact + lid.',
       mnmP3I2: 'Goes to the fridge ~30 min after the final dough.',
-      mnmP3I3: 'Let it mature between 12h and 48h (the schedule computes the exact time).',
+      mnmP3I3: (h) => h ? `Let it mature for about ${h} (time computed by the schedule for this mode).` : 'The schedule computes the exact maturation time.',
       mnmP4Tit: 'Balling + Appretto',
       mnmP4Lead: 'Divide the dough into balls and let the second fermentation (appretto) at room temperature until baking time.',
       mnmP4I1: () => `Room temperature < ${usaImp() ? Math.round(cToF(22)) + '°F' : '22°C'}: up to ~4h.`,
       mnmP4I2: () => `Room temperature > ${usaImp() ? Math.round(cToF(25)) + '°F' : '25°C'}: 2.5h to 3h.`,
       mnmP4I3: 'When the balls double in volume, they are ready.',
+      mnmP4I1Ambiente: (h) => `In this mode the planned appretto is ${h || 'a few hours'}; a warmer room shortens it and a cooler one lengthens it.`,
       mnmP5Tit: 'Bake — Fornetto Slim',
       mnmP5Lead: 'Preheat the oven and bake each pizza in the ideal window. Use the timers below.',
       // Sauce — The Ultimate Sauce
@@ -4304,7 +4314,7 @@
       btnImprimirVel: 'Print table',
       btnImprimirGlossario: 'Print glossary',
       thVel: 'Speed', thPotencia: 'Power', thUso: 'Use / industrial equivalent',
-      footer: 'Based on the validated schedule • Maturation ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.11</span>',
+      footer: 'Based on the validated schedule • Maturation ~53h<br>Ooni® Halo Core™ • Fornetto® Slim™ 390°C<span class="footer-cred">Paulo Godoy · 2026 · v1.33.14</span>',
       velIntro: 'Spiral mixer with rotating bowl (60–300 RPM). Since the industrial mixer is also a spiral, the comparison is direct by hook RPM: <b>industrial 1st speed ≈ 100 RPM</b> (speed 4) and <b>2nd speed ≈ 200 RPM</b> (speed 12).',
       comoFunciona: '<b>How it works:</b> Quantities scale proportionally, keeping the recipe ratios (flour 95% Alma + 5% Integral, salt 2.5%, yeast 0.1%). <b>Hydration</b> is adjustable and recalculates the total water. The <b>poolish</b> is adjustable from 45% to 100% <b>of the total water</b>, always at 100% hydration (equal water and flour); the yeast follows that fraction. The remaining water and flour go into the final dough. A ~1% dough loss during handling is accounted for in the reverse calculation.',
       progresso: (n, t) => `<b>${n}</b> of ${t} steps`,
@@ -4464,6 +4474,7 @@
       stBolearI1: () => `Room temperature < ${usaImp() ? Math.round(cToF(22)) + '°F' : '22°C'}: up to ~4h.`,
       stBolearI2: () => `Room temperature > ${usaImp() ? Math.round(cToF(25)) + '°F' : '25°C'}: 2.5h to 3h.`,
       stBolearI3: 'Watch the dough balls — when they double in volume, they are ready.',
+      stBolearI1Ambiente: 'In this mode the planned appretto is {appretto}; a warmer room shortens it and a cooler one lengthens it.',
       stAssarTit: 'Bake — Fornetto Slim',
       stAssarLead: 'Oven preheated for 40 minutes.',
       stAssarI1: () => `Temperature ${fmtTemp(390)}.`,
@@ -6154,6 +6165,10 @@
       if (amb && step.id === 'maturacao') { titKey = 'stMaturTitAmbiente'; leadKey = 'stMaturLeadAmbiente'; }
       // Massa final: a água é SEMPRE gelada (a Halo Core aquece a massa na sova;
       // sem água gelada a massa passa de 19–23°C e desanda) — vale p/ todos os modos.
+      if (amb && step.id === 'bolear') {
+        // appretto mais curto no modo 8h: troca as faixas de temperatura (calibradas p/ ~4h)
+        itensKeys = ['stBolearI1Ambiente', 'stBolearI3'];
+      }
       if (amb && step.id === 'poolish') {
         // troca "2h fora da geladeira…" pela versão em temperatura ambiente
         itensKeys = step.itensKeys.map(k => k === 'stPoolishI1' ? 'stPoolishI1Ambiente' : k);
@@ -9766,7 +9781,7 @@
           ${qLinha(t('ingAgua'), fmt(r.poolish.agua))}
           ${qLinha(t('ingFermento'), fmt(r.poolish.fermento))}
         </div>
-        ${lista(['mnmP1I1', 'mnmP1I2', 'mnmP1I3'])}`;
+        ${lista([FERM_MODOS[fermModoAtual()].matAmbiente ? 'mnmP1I1Ambiente' : 'mnmP1I1', 'mnmP1I2', 'mnmP1I3'])}`;
     } else if (passo === 'massa') {
       titKey = 'mnmP2Tit'; leadKey = 'mnmP2Lead';
       const agua = ddtAguaCalculada();
@@ -9790,17 +9805,20 @@
       const amb = !!FERM_MODOS[fermModoAtual()].matAmbiente;
       if (amb) {
         titKey = 'mnmP3TitAmbiente'; leadKey = 'mnmP3LeadAmbiente';
-        html = lista(['mnmP3I1Ambiente', 'mnmP3I2Ambiente', 'mnmP3I3Ambiente']);
+        html = lista(['mnmP3I1Ambiente', 'mnmP3I2Ambiente', 'mnmP3I3Ambiente'])
+          + `<div class="mnm-warn">▲ ${t('mnmP3WarnAmbiente')}</div>`;
       } else {
         titKey = 'mnmP3Tit'; leadKey = 'mnmP3Lead';
-        html = lista(['mnmP3I1', 'mnmP3I2', 'mnmP3I3']);
+        html = `<ul class="mnm-lista"><li>${t('mnmP3I1')}</li><li>${t('mnmP3I2')}</li><li>${t('mnmP3I3', plano ? durLabel(plano.maturacaoH) : null)}</li></ul>`;
       }
     } else if (passo === 'bolear') {
       titKey = 'mnmP4Tit'; leadKey = 'mnmP4Lead';
       html = `<div class="mnm-box"><div class="mnm-box-tit">${t('mnmBoxQtd')}</div>
           ${qLinha(t('pesoPanetto'), `${discos} × ${fmt(peso)}`)}
         </div>
-        ${lista(['mnmP4I1', 'mnmP4I2', 'mnmP4I3'])}`;
+        ${FERM_MODOS[fermModoAtual()].matAmbiente
+          ? `<ul class="mnm-lista"><li>${t('mnmP4I1Ambiente', plano ? durLabel(plano.apprettoH) : null)}</li><li>${t('mnmP4I3')}</li></ul>`
+          : lista(['mnmP4I1', 'mnmP4I2', 'mnmP4I3'])}`;
     } else if (passo === 'assar') {
       titKey = 'mnmP5Tit'; leadKey = 'mnmP5Lead';
       html = `<div class="mnm-slot" id="mnmSlotForno"></div>`;
@@ -9866,7 +9884,7 @@
     } else if (passo === 'massa') {
       linhas = linha(t('atMassa'), plano.massaFinal);
     } else if (passo === 'maturacao') {
-      linhas = linha(t('mnmCronoGeladeira'), plano.geladeira)
+      linhas = linha(t(plano.matAmbiente ? 'mnmCronoInicioMat' : 'mnmCronoGeladeira'), plano.geladeira)
         + linha(t('atBolear'), plano.bolear)
         + `<div class="mnm-qtd-linha"><span>${t('mnmCronoMaturacao')}</span><b>${durLabel(plano.maturacaoH)}</b></div>`;
     } else if (passo === 'bolear') {
